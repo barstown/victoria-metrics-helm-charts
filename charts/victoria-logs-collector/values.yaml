@@ -278,19 +278,23 @@ defaultVolumes:
   - name: varlog
     hostPath:
       path: /var/log
-  - name: varlib
+  - name: varlibdockercontainers
     hostPath:
-      path: /var/lib
+      path: /var/lib/docker/containers
 
 # -- Mounts for defaultVolumes.
 defaultVolumeMounts:
   - name: varlog
     mountPath: /var/log
     readOnly: true
-    # /var/lib is needed in environments like Minikube, where logs may symlink to /var/lib paths.
-  - name: varlib
-    mountPath: /var/lib
+    # Needed on Docker-based nodes (cri-dockerd, e.g. Minikube with the docker runtime),
+    # where /var/log/pods files are symlinks into /var/lib/docker/containers.
+    # On containerd/CRI-O nodes the directory is simply created empty.
+    # HostToContainer lets host unmounts (e.g. per-container shm) propagate into the collector.
+  - name: varlibdockercontainers
+    mountPath: /var/lib/docker/containers
     readOnly: true
+    mountPropagation: HostToContainer
 
 # -- See `kubectl explain networkpolicy.spec` for more. Details are [here](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 networkPolicy:
