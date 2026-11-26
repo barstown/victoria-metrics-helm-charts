@@ -95,6 +95,7 @@ daemonSet should match snapshot:
                 - mountPath: /var/lib
                   name: varlib
                   readOnly: true
+                  mountPropagation: HostToContainer
                 - mountPath: /var/lib/vl-collector
                   name: vl-collector-data
           securityContext: {}

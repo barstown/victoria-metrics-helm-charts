@@ -291,6 +291,7 @@ defaultVolumeMounts:
   - name: varlib
     mountPath: /var/lib
     readOnly: true
+    mountPropagation: HostToContainer
 
 # -- See `kubectl explain networkpolicy.spec` for more. Details are [here](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 networkPolicy:
